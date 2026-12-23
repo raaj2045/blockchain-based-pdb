@@ -1,0 +1,19 @@
+# Echidna Configuration for Political Donation Bond System
+testMode: property  # Use property testing to check echidna_* invariants
+testLimit: 50000
+seqLen: 100
+shrinkLimit: 5000
+contractAddr: "0x00a329c0648769A73afAc7F9381E08FB43dBEA72"
+deployer: "0x30000"
+# Harness is the donor: give it ETH so requestBond can actually be funded (10% cap of 100 ETH = 10 ETH)
+balanceContract: 1000000000000000000000  # 1000 ETH
+sender: ["0x10000", "0x20000", "0x30000"]
+cryticArgs: ["--solc-remaps", "@openzeppelin=node_modules/@openzeppelin"]
+
+# Coverage options
+coverage: true
+corpusDir: "echidna-corpus"
+
+# Performance
+timeout: 600
+workers: 4
